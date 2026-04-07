@@ -1,0 +1,39 @@
+# File Organization Skill for OpenClaw
+# Python dependencies
+
+# Core dependencies (standard library only, no external packages required)
+# - pathlib (built-in)
+# - json (built-in)
+# - shutil (built-in)
+# - hashlib (built-in)
+# - fnmatch (built-in)
+# - dataclasses (built-in)
+# - typing (built-in)
+# - enum (built-in)
+# - datetime (built-in)
+# - argparse (built-in)
+# - re (built-in)
+# - collections (built-in)
+
+# Optional dependencies for enhanced features
+# Uncomment if needed:
+
+# For YAML configuration support
+# PyYAML>=6.0
+
+# For OCR image content recognition (future feature)
+# pytesseract>=0.3.10
+# Pillow>=10.0.0
+
+# For document parsing (future feature)
+# PyPDF2>=3.0.0
+# python-docx>=1.1.0
+
+# For rich terminal output (future feature)
+# rich>=13.0.0
+
+# Development dependencies (only needed for development)
+# pytest>=7.0.0
+# pytest-cov>=4.0.0
+# black>=23.0.0
+# flake8>=6.0.0

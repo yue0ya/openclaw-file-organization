@@ -1,0 +1,224 @@
+# 文件智能整理 - 清理规则配置
+# 定义哪些文件可以自动清理，哪些需要确认
+
+# ==================== 自动清理 ====================
+# 以下文件类型会被自动识别并安全清理（无需确认）
+auto_clean:
+  enabled: true
+
+  # 缓存文件（按文件名模式匹配）
+  cache_files:
+    # macOS
+    - ".DS_Store"
+    - ".localized"
+    - "._.DS_Store"
+    - "^\\._"                    # macOS 资源分叉文件
+
+    # Windows
+    - "Thumbs.db"
+    - "desktop.ini"
+    - "ehthumbs.db"
+    - "Desktop.ini"
+
+    # Linux
+    - ".directory"
+    - ".fuse_hidden*"
+    - ".nfs*"
+
+    # 编辑器临时文件
+    - "*~"                      # 备份文件
+    - "#*#"                     # Emacs
+    - ".#*"                     # Emacs lock
+    - "*.swp"                   # Vim
+    - "*.swo"                   # Vim
+    - "*.swn"                   # Vim
+    - "*.un~"                   # Vim undo
+    - ".~lock.*"                # LibreOffice
+
+    # IDE
+    - "*.pdb"                   # 调试符号
+    - "*.ilk"                   # 增量链接
+    - "*.exp"
+    - "*.lib"
+
+  # 缓存目录（匹配目录名）
+  cache_dirs:
+    # Python
+    - "__pycache__"
+    - ".pytest_cache"
+    - ".mypy_cache"
+    - ".ruff_cache"
+    - ".hypothesis"
+    - "*.egg-info"
+    - ".tox"
+
+    # JavaScript/Node
+    - ".npm"
+    - ".yarn"
+    - ".pnpm-store"
+    - ".next"
+    - ".nuxt"
+    - ".parcel-cache"
+
+    # Java
+    - ".gradle"
+    - "build/tmp"
+    - "target/streams"
+
+    # 其他
+    - ".m2"                     # Maven
+    - ".ivy2"                   # Ivy
+    - ".sbt"                    # SBT
+    - ".cabal"
+
+  # 临时文件扩展名
+  temp_extensions:
+    - ".tmp"
+    - ".temp"
+    - ".cache"
+    - ".bak"
+    - ".old"
+    - ".orig"
+    - ".save"
+    - ".swp"
+    - ".swo"
+
+  # 临时文件正则模式
+  patterns:
+    # Office 临时文件
+    - "^~\\$.*\\.(doc|docx|xls|xlsx|ppt|pptx)$"
+
+    # 下载未完成文件
+    - "\\.crdownload$"          # Chrome
+    - "\\.part$"                # Firefox
+    - "\\.download$"
+
+    # 备份文件
+    - ".*\\.bak\\d*$"
+    - ".*\\.backup\\d*$"
+    - ".*\\.old\\d*$"
+
+  # 空文件夹
+  empty_folders: true
+
+# ==================== 需要确认 ====================
+# 以下情况会标记为需要用户确认
+needs_confirm:
+  enabled: true
+
+  # 旧文件（超过 N 天未修改）
+  old_files:
+    enabled: true
+    days: 30
+
+  # 大文件（超过 N MB）
+  large_files:
+    enabled: true
+    size_mb: 100
+
+  # 重复文件
+  duplicates:
+    enabled: true
+    strategy: "keep_newest"    # keep_newest, keep_oldest, keep_all
+
+  # 未完成的下载（超过 N 天）
+  incomplete_downloads:
+    enabled: true
+    days: 7
+
+# ==================== 隔离区配置 ====================
+quarantine:
+  # 隔离区位置（相对 home 目录）
+  path: ".quarantine/file-organization"
+
+  # 隔离区文件保留天数（0 = 永久保留）
+  retention_days: 30
+
+  # 自动清理过期隔离文件
+  auto_cleanup: true
+
+  # 压缩隔离文件
+  compress: false
+
+# ==================== 保护配置 ====================
+protected:
+  # 永不处理的路径模式
+  paths:
+    - "**/.git/**"
+    - "**/.svn/**"
+    - "**/.hg/**"
+    - "**/.claude/**"
+    - "**/.openclaw/**"
+    - "**/.ssh/**"
+    - "**/.gnupg/**"
+    - "**/.quarantine/**"
+    - "**/node_modules/**"
+    - "**/vendor/**"
+
+  # 永不处理的扩展名
+  extensions:
+    - ".env"
+    - ".key"
+    - ".pem"
+    - ".p12"
+    - ".pfx"
+    - ".keystore"
+    - ".jks"
+
+  # 永不处理的文件名
+  filenames:
+    - ".env"
+    - ".env.local"
+    - ".env.production"
+    - ".htpasswd"
+    - "id_rsa"
+    - "id_dsa"
+    - "id_ecdsa"
+    - "id_ed25519"
+
+# ==================== 清理模式 ====================
+modes:
+  safe:
+    description: "安全模式 - 仅清理明显的临时文件，重要操作需要确认"
+    auto_clean: true
+    delete_temp: false          # 临时文件移入隔离区而非删除
+    quarantine_instead_delete: true
+    confirm_large_files: true
+    confirm_old_files: true
+
+  smart:
+    description: "智能模式 - 自动处理常见情况，异常情况需要确认"
+    auto_clean: true
+    delete_temp: true           # 直接删除临时文件
+    quarantine_instead_delete: false
+    confirm_large_files: true
+    confirm_old_files: false    # 自动处理旧文件
+
+  aggressive:
+    description: "激进模式 - 自动处理几乎所有情况，谨慎使用"
+    auto_clean: true
+    delete_temp: true
+    quarantine_instead_delete: false
+    confirm_large_files: false
+    confirm_old_files: false
+    delete_empty_dirs: true
+
+# ==================== 日志配置 ====================
+logging:
+  # 日志级别: DEBUG, INFO, WARNING, ERROR
+  level: "INFO"
+
+  # 是否记录文件操作
+  log_operations: true
+
+  # 是否记录错误详情
+  log_errors: true
+
+  # 日志文件路径（相对 base_dir）
+  file: ".openclaw/logs/file-organization.log"
+
+  # 日志文件最大大小 (MB)
+  max_size: 10
+
+  # 保留的日志文件数量
+  backup_count: 5

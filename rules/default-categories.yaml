@@ -1,0 +1,292 @@
+# 文件智能整理 - 默认分类规则
+# 用户可以在 OpenClaw 的 memory/file-organization/rules.yaml 中覆盖这些设置
+
+categories:
+  # ==================== 图片 ====================
+  images:
+    name: "图片"
+    description: "照片、截图、设计图等图像文件"
+    extensions:
+      - .jpg
+      - .jpeg
+      - .png
+      - .gif
+      - .webp
+      - .svg
+      - .bmp
+      - .heic
+      - .raw
+      - .tiff
+      - .ico
+    patterns:
+      - "screenshot"
+      - "屏幕截图"
+      - "^IMG_\\d+"
+      - "^DSC_\\d+"
+      - "微信图片"
+      - "QQ图片"
+      - "^Picture\\d+"
+      - "^Image\\d+"
+    dest_pattern: "Pictures/Organized/{date:YYYY-MM}/"
+    organize_by_date: true
+    action: move
+
+  # ==================== 文档 ====================
+  documents:
+    name: "文档"
+    description: "PDF、Word、Excel 等办公文档"
+    extensions:
+      - .pdf
+      - .doc
+      - .docx
+      - .txt
+      - .md
+      - .rtf
+      - .xls
+      - .xlsx
+      - .ppt
+      - .pptx
+      - .csv
+      - .odt
+      - .ods
+      - .odp
+    patterns:
+      - "\\.(pdf|doc|xls)$"
+      - "document"
+      - "文档"
+    dest_pattern: "Documents/{subtype}/"
+    subtypes:
+      .pdf: "PDF"
+      .doc: "Word"
+      .docx: "Word"
+      .xls: "Excel"
+      .xlsx: "Excel"
+      .ppt: "PowerPoint"
+      .pptx: "PowerPoint"
+      .txt: "Text"
+      .md: "Markdown"
+      .csv: "Data"
+    action: move
+
+  # ==================== 视频 ====================
+  media_video:
+    name: "视频"
+    description: "视频文件"
+    extensions:
+      - .mp4
+      - .mov
+      - .avi
+      - .mkv
+      - .flv
+      - .wmv
+      - .m4v
+      - .mpg
+      - .mpeg
+      - .3gp
+    patterns:
+      - "video"
+      - "录像"
+      - "录屏"
+      - "录制"
+      - "screen recording"
+    dest_pattern: "Media/Video/{date:YYYY}/"
+    organize_by_date: true
+    action: move
+
+  # ==================== 音频 ====================
+  media_audio:
+    name: "音频"
+    description: "音乐和录音文件"
+    extensions:
+      - .mp3
+      - .flac
+      - .wav
+      - .m4a
+      - .ogg
+      - .wma
+      - .aac
+    patterns:
+      - "audio"
+      - "recording"
+      - "录音"
+    dest_pattern: "Media/Audio/"
+    action: move
+
+  # ==================== 压缩包 ====================
+  archives:
+    name: "压缩包"
+    description: "压缩文件"
+    extensions:
+      - .zip
+      - .rar
+      - .7z
+      - .tar
+      - .gz
+      - .bz2
+      - .xz
+      - .tgz
+      - .tar.gz
+    patterns:
+      - "\\.zip$"
+      - "\\.rar$"
+      - "\\.7z$"
+    dest_pattern: "Archives/"
+    action: move
+
+  # ==================== 安装包 ====================
+  installers:
+    name: "安装包"
+    description: "软件安装程序"
+    extensions:
+      - .exe
+      - .msi
+      - .dmg
+      - .pkg
+      - .deb
+      - .rpm
+      - .appx
+      - .apk
+    patterns:
+      - "setup"
+      - "installer"
+      - "install"
+      - "安装"
+      - "^[Ss]etup\\."
+    dest_pattern: "Archives/Installers/"
+    action: move
+
+  # ==================== 代码 ====================
+  code:
+    name: "代码"
+    description: "源代码文件（默认不移动，仅标记）"
+    extensions:
+      - .py
+      - .js
+      - .ts
+      - .jsx
+      - .tsx
+      - .java
+      - .cpp
+      - .c
+      - .h
+      - .hpp
+      - .go
+      - .rs
+      - .php
+      - .rb
+      - .swift
+      - .kt
+    patterns:
+      - "\\.py$"
+      - "\\.js$"
+      - "script"
+    dest_pattern: null  # 不移动代码文件
+    action: keep
+
+  # ==================== 临时文件 ====================
+  temp:
+    name: "临时文件"
+    description: "临时文件、缓存、备份"
+    extensions:
+      - .tmp
+      - .temp
+      - .cache
+      - .bak
+      - .old
+      - .swp
+      - .swo
+    patterns:
+      - "^~\\$"           # Office 临时文件
+      - "\\.tmp$"
+      - "\\.temp$"
+      - "\\.cache$"
+      - "^\\.DS_Store$"   # macOS
+      - "^Thumbs\\.db$"   # Windows
+      - "^desktop\\.ini$"
+      - "^\\.localized$"
+      - "^\\._"           # macOS 资源分叉
+      - "\\~$"            # 备份文件
+      - "^#.*#$"          # Emacs 临时文件
+    dest_pattern: ".quarantine/temp/{date:YYYY-MM}/"
+    action: quarantine
+    auto_clean: true
+
+  # ==================== 电子书 ====================
+  ebooks:
+    name: "电子书"
+    description: "电子书文件"
+    extensions:
+      - .epub
+      - .mobi
+      - .azw
+      - .azw3
+      - .pdf  # 如果文件名包含书名特征
+    patterns:
+      - "\\.epub$"
+      - "\\.mobi$"
+      - "电子书"
+      - "ebook"
+    dest_pattern: "Documents/eBooks/"
+    action: move
+
+  # ==================== 数据库 ====================
+  databases:
+    name: "数据库"
+    description: "数据库文件"
+    extensions:
+      - .db
+      - .sqlite
+      - .sqlite3
+      - .mdb
+      - .accdb
+    patterns:
+      - "\\.db$"
+      - "\\.sqlite"
+    dest_pattern: "Archives/Databases/"
+    action: move
+
+# ==================== 保护配置 ====================
+protected:
+  paths:
+    - .git
+    - .svn
+    - .hg
+    - .claude
+    - .openclaw
+    - .ssh
+    - .gnupg
+    - .quarantine
+    - node_modules
+    - vendor
+    - __pycache__
+
+  extensions:
+    - .env
+    - .key
+    - .pem
+    - .p12
+    - .pfx
+    - .keystore
+
+# ==================== 全局设置 ====================
+settings:
+  # 日期格式
+  date_format: "%Y-%m-%d"
+
+  # 文件名冲突处理
+  conflict_resolution: "rename"  # rename, skip, overwrite
+
+  # 是否保留目录结构
+  preserve_structure: false
+
+  # 最小文件大小（字节），小于此值的文件忽略
+  min_file_size: 0
+
+  # 最大文件大小（字节），大于此值的文件需要确认
+  max_file_size: 1073741824  # 1GB
+
+  # 是否包含隐藏文件
+  include_hidden: false
+
+  # 是否跟随符号链接
+  follow_symlinks: false
